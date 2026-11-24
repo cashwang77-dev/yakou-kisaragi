@@ -20,8 +20,10 @@ const dist = (a, b, c, d) => Math.hypot(a - c, b - d);
 
 /* ---------- 素材 ---------- */
 const IMG = {};
+// 有 WebP 版的圖（11/24 轉檔，省約 2MB）；改過 assets/<名>.png 要重轉或從這裡移除
+const WEBP = new Set(['anatomy', 'babaa', 'beethoven', 'conductor', 'floors', 'floors2', 'guard_f', 'guard_s', 'hachi', 'hachi_walk', 'hanako', 'hikiko', 'jinmen', 'kakashi_a', 'kakashi_b', 'kuchisake', 'kuchisake_atk', 'kuchisake_chase', 'mi', 'mi_crouch', 'mi_down', 'mi_hurt', 'mi_light', 'mi_throw', 'ninomiya', 'ninomiya_walk', 'passenger', 'passenger2', 'school_f', 't_bench1', 't_bench2', 't_bike', 't_board', 't_bush1', 't_bush2', 't_bush3', 't_cypress', 't_dead1', 't_dead2', 't_dead3', 't_fount', 't_lamp', 't_rack', 't_trash', 't_tree', 'teke', 'train_front', 'train_side', 'tvwoman', 'walls', 'walls5', 'walls6', 'zashiki', '']);
 function loadImages(list) {
-  return Promise.all(list.map(n => new Promise(res => { const i = new Image(); i.onload = () => { IMG[n] = i; res(); }; i.onerror = res; i.src = 'assets/' + n + '.png'; })));
+  return Promise.all(list.map(n => new Promise(res => { const i = new Image(); i.onload = () => { IMG[n] = i; res(); }; i.onerror = () => { if (i.src.endsWith('.webp')) i.src = 'assets/' + n + '.png'; else res(); }; i.src = 'assets/' + n + (WEBP.has(n) ? '.webp' : '.png'); })));
 }
 
 /* ---------- 地圖 ---------- */
