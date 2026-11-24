@@ -1555,6 +1555,7 @@ loadImages(['hikiko', 'anatomy', 'tvwoman', 'beethoven', 'hanako', 'ninomiya_wal
   for (const [k, r] of [['mi_crouch', 4], ['mi_hurt', 2], ['mi_throw', 2], ['mi_light', 1], ['mi_down', 1], ['kuchisake_atk', 4], ['ninomiya_walk', 4], ['anatomy', 4], ['hikiko', 4]]) if (IMG[k]) IMG[k].rows = r;
   if (TEST && TEST !== 'shot') { setInterval(() => { update(1 / 30); }, 8); setInterval(render, 200); runTest(TEST); }
   else { requestAnimationFrame(loop); if (TEST) runTest(TEST); }
+  if ('serviceWorker' in navigator && !TEST && (location.protocol === 'https:' || Q.has('sw'))) navigator.serviceWorker.register('sw.js').catch(() => { }); // 離線快取，回訪秒開
 });
 
 /* ---------- 自動測試（?test=...） ---------- */

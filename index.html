@@ -242,7 +242,7 @@ button{touch-action:manipulation}#hwNote,#runSet,#end,#invMenu{touch-action:pan-
 const LANG=(()=>{const q=(location.search.match(/[?&]lang=(\w+)/)||[])[1];if(q){try{if(q!=='dump')localStorage.setItem('kisaragiLang',q)}catch(e){}return q}
   try{const s=localStorage.getItem('kisaragiLang');if(s)return s}catch(e){}return /^zh/i.test(navigator.language||'zh')?'zh':'en'})();
 let I18N={};const I18N_MISS=new Set();
-if(LANG==='en'){document.documentElement.lang='en';document.documentElement.classList.add('en');document.write('<script src="i18n_en.js?v=7778e17a"><\/script>');}
+if(LANG==='en'){document.documentElement.lang='en';document.documentElement.classList.add('en');document.write('<script src="i18n_en.js?v=783b3d0f"><\/script>');}
 function _L(s,...v){
   if(Array.isArray(s)&&s.raw){
     if(LANG==='en'){const k=s.reduce((a,x,i)=>a+'{'+(i-1)+'}'+x);const e=I18N[k];
@@ -387,34 +387,34 @@ function _Ldom(root){const CJK=/[\u3000-\u30ff\u4e00-\u9fff\uff00-\uffef]/,INL=/
   <div id="rot" class="ui hide">請將手機轉為橫向遊玩<br>↻</div>
 </div>
 <script>_Ldom(document.body)</script>
-<script src="game.js?v=2c4e7e48"></script>
-<script src="ch2.js?v=7dba7af0"></script>
-<script src="ch2b.js?v=7e0faccc"></script>
-<script src="ch3.js?v=49f460ee"></script>
-<script src="ch4.js?v=4d125804"></script>
-<script src="ch5.js?v=609cf4f3"></script>
-<script src="station.js?v=9268d8e1"></script>
-<script src="props.js?v=c1e4dde6"></script>
-<script src="systems.js?v=2c9c6c49"></script>
-<script src="phone.js?v=8dedfca8"></script>
-<script src="ch5b.js?v=e7745406"></script>
-<script src="crossing.js?v=8527c74e"></script>
-<script src="gym.js?v=be6ac764"></script>
-<script src="schoolyard.js?v=7d62ad8a"></script>
-<script src="oldwing.js?v=9243ac32"></script>
-<script src="artroom.js?v=16d12c2e"></script>
-<script src="homeec.js?v=8f35adac"></script>
-<script src="balance.js?v=c45f71a1"></script>
-<script src="faces.js?v=3d275219"></script>
-<script src="puzzles.js?v=8ea052a8"></script>
-<script src="inventory.js?v=90365749"></script>
-<script src="halloween.js?v=72774ad4"></script>
-<script src="depth.js?v=2a2c0f94"></script>
-<script src="xmas.js?v=8d41f638"></script>
-<script src="coop.js?v=ea5f48ae"></script>
-<script src="lighting.js?v=1e791feb"></script>
-<script src="stealth.js?v=ba76b399"></script>
-<script src="bigprops.js?v=bacc9ea6"></script>
-<script src="chase.js?v=b0e98a71"></script>
+<script src="game.js?v=289f0f3e"></script>
+<script src="ch2.js?v=bcca7c8d"></script>
+<script src="ch2b.js?v=a7ca03e5"></script>
+<script src="ch3.js?v=2e987a68"></script>
+<script src="ch4.js?v=5ce5ce91"></script>
+<script src="ch5.js?v=3f7ab846"></script>
+<script src="station.js?v=22413f1c"></script>
+<script src="props.js?v=b4660c46"></script>
+<script src="systems.js?v=9d431a18"></script>
+<script src="phone.js?v=22d32509"></script>
+<script src="ch5b.js?v=8b5d74cc"></script>
+<script src="crossing.js?v=5848d35d"></script>
+<script src="gym.js?v=d284e872"></script>
+<script src="schoolyard.js?v=e2d094d1"></script>
+<script src="oldwing.js?v=95b18061"></script>
+<script src="artroom.js?v=81feee58"></script>
+<script src="homeec.js?v=8ec9f601"></script>
+<script src="balance.js?v=6bb0e4c5"></script>
+<script src="faces.js?v=74140abf"></script>
+<script src="puzzles.js?v=b5efa550"></script>
+<script src="inventory.js?v=6409c443"></script>
+<script src="halloween.js?v=ef3c51b0"></script>
+<script src="depth.js?v=84234a82"></script>
+<script src="xmas.js?v=dae1cf09"></script>
+<script src="coop.js?v=095dbc92"></script>
+<script src="lighting.js?v=1049b5d3"></script>
+<script src="stealth.js?v=04e6f065"></script>
+<script src="bigprops.js?v=78065c09"></script>
+<script src="chase.js?v=f3881c2a"></script>
 </body>
 </html>
