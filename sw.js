@@ -1,5 +1,5 @@
 // 離線快取：素材（圖、音）先用快取、背景更新；帶 ?v= 的程式直接用快取；頁面與其他請求照常走網路
-const C = 'yk-v1';
+const C = 'yk-v2';
 self.addEventListener('install', () => self.skipWaiting());
 self.addEventListener('activate', e => e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== C).map(k => caches.delete(k)))).then(() => self.clients.claim())));
 self.addEventListener('fetch', e => {

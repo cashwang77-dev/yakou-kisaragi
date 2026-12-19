@@ -11,3 +11,10 @@
 - 🏠 Cash城部落格：[https://cashkingw.blogspot.com](https://cashkingw.blogspot.com)
 - 🎮 其他遊戲：[午夜檔案室](https://cashkingw.blogspot.com/p/cash.html)｜[夜校・如月](https://cashkingw.blogspot.com/2026/10/444.html)｜[關原決戰](https://cashkingw.blogspot.com/2026/10/_69.html)
 - ☕ 喜歡的話歡迎贊助：[ko-fi.com/cash703856](https://ko-fi.com/cash703856)
+
+## 2026-12 大更新
+
+- 外傳「等妳的人」：扮演澄香，三幕（黃昏校舍／逢魔時的放學路／第二月台），玩到終章後開放。
+- 無盡怪談夜：每晚隨機迷宮、五種習性不同的鬼、十種加護、今日怪談。
+- 運鏡：前視、拉近、追逐紅暈與水花（`?cine=0` 關閉）。
+- 測試：`?test=side`、`?test=nights`。

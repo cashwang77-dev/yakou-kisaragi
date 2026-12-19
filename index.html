@@ -242,7 +242,7 @@ button{touch-action:manipulation}#hwNote,#runSet,#end,#invMenu{touch-action:pan-
 const LANG=(()=>{const q=(location.search.match(/[?&]lang=(\w+)/)||[])[1];if(q){try{if(q!=='dump')localStorage.setItem('kisaragiLang',q)}catch(e){}return q}
   try{const s=localStorage.getItem('kisaragiLang');if(s)return s}catch(e){}return /^zh/i.test(navigator.language||'zh')?'zh':'en'})();
 let I18N={};const I18N_MISS=new Set();
-if(LANG==='en'){document.documentElement.lang='en';document.documentElement.classList.add('en');document.write('<script src="i18n_en.js?v=783b3d0f"><\/script>');}
+if(LANG==='en'){document.documentElement.lang='en';document.documentElement.classList.add('en');document.write('<script src="i18n_en.js?v=e9d374b6"><\/script>');}
 function _L(s,...v){
   if(Array.isArray(s)&&s.raw){
     if(LANG==='en'){const k=s.reduce((a,x,i)=>a+'{'+(i-1)+'}'+x);const e=I18N[k];
@@ -346,6 +346,7 @@ function _Ldom(root){const CJK=/[\u3000-\u30ff\u4e00-\u9fff\uff00-\uffef]/,INL=/
         <tr><td>手機（P 打開・Q 拍照）</td><td>地圖：走過的地方會記下來；閃光：讓前方的鬼僵住、照出看不見的東西；記得切靜音，鈴聲會把鬼引來。電量在存檔點充電</td></tr>
         <tr><td>道具選單（I／Tab）</td><td>手機點下方「🎒 道具」。打開時時間會暫停，點道具直接使用；數字鍵 1～8 也能直接用</td></tr>
         <tr><td>撒鹽（8）</td><td>第四章：八尺大人靠近時撒鹽逼退她幾秒（地藏也要用鹽，省著用）</td></tr>
+        <tr><td>無盡怪談夜</td><td>每晚地圖都不同：撕下所有御札，再從鳥居離開，過夜後選一個加護。裂口女看到就追、Teke Teke 只會直線衝、人體模型沒被看著才會動、瑪莉要用手電筒照退</td></tr>
         <tr><td>恐懼值</td><td>鬼越近越高；太高畫面會扭曲、腳步變慢，滿了會忍不住叫出聲。待在亮處、保健室可以平復</td></tr>
       </table>
       <p>鬼怪頭上出現「？」表示起疑，出現「！」就是被發現了，快跑或躲起來。被抓到時可以回答問題、反擊或丟東西爭取時間。</p>
@@ -387,7 +388,7 @@ function _Ldom(root){const CJK=/[\u3000-\u30ff\u4e00-\u9fff\uff00-\uffef]/,INL=/
   <div id="rot" class="ui hide">請將手機轉為橫向遊玩<br>↻</div>
 </div>
 <script>_Ldom(document.body)</script>
-<script src="game.js?v=289f0f3e"></script>
+<script src="game.js?v=649593c0"></script>
 <script src="ch2.js?v=bcca7c8d"></script>
 <script src="ch2b.js?v=a7ca03e5"></script>
 <script src="ch3.js?v=2e987a68"></script>
@@ -416,5 +417,8 @@ function _Ldom(root){const CJK=/[\u3000-\u30ff\u4e00-\u9fff\uff00-\uffef]/,INL=/
 <script src="stealth.js?v=04e6f065"></script>
 <script src="bigprops.js?v=78065c09"></script>
 <script src="chase.js?v=f3881c2a"></script>
+<script src="cinema.js?v=01ee7972"></script>
+<script src="sidestory.js?v=40508bdf"></script>
+<script src="nights.js?v=b3115491"></script>
 </body>
 </html>
