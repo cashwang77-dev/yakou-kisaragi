@@ -157,14 +157,14 @@ render = function () {
       g.addColorStop(0, `rgba(${p.c},${.45 * k})`); g.addColorStop(1, `rgba(${p.c},0)`); ctx.fillStyle = g; ctx.fillRect(sx - R * 2, sy - R * 2, R * 4, R * 4);
     }
   }
-  if (f > .5) {   // 色偏：整個畫面往左右錯開一點點、疊紅藍
+  if (f > .5 && !GFX.on) {   // 色偏：整個畫面往左右錯開一點點、疊紅藍
     const k = (f - .5) * 2, off = Math.round(1 + k * 2 + (Math.random() < .1 ? 2 : 0));
     ctx.save(); ctx.globalCompositeOperation = 'lighter'; ctx.globalAlpha = .12 * k;
     ctx.drawImage(ctx.canvas, off, 0); ctx.globalAlpha = .1 * k; ctx.drawImage(ctx.canvas, -off, 0); ctx.restore();
     ctx.fillStyle = `rgba(90,0,30,${.08 * k})`; ctx.fillRect(0, 0, VW, VH);
     if (Math.random() < .04 * k) { ctx.fillStyle = 'rgba(255,255,255,.05)'; ctx.fillRect(0, Math.random() * VH, VW, 2 + Math.random() * 6); }
   }
-  if (f > .75 && P.light && Math.random() < .08) { ctx.fillStyle = 'rgba(0,0,0,.55)'; ctx.fillRect(0, 0, VW, VH); }   // 手電筒接觸不良
+  if (f > .75 && !GFX.on && P.light && Math.random() < .08) { ctx.fillStyle = 'rgba(0,0,0,.55)'; ctx.fillRect(0, 0, VW, VH); }   // 手電筒接觸不良
 };
 // 讀檔、重來時恐懼值歸零
 const _loadCPS = loadCP;

@@ -60,7 +60,7 @@ function ltWorld() {
   const out = !isInside(P.x, P.y);
   // 霧團：以世界座標漂移，只在室外、靠近玩家的範圍畫
   ctx.globalCompositeOperation = 'screen';
-  for (const f of LT_FOG) {
+  for (const f of GFX.on ? [] : LT_FOG) {
     f.x += f.v / 60; if (f.x > P.x + 14) f.x = P.x - 14; if (f.x < P.x - 14) f.x = P.x + 14;
     if (f.y > P.y + 14) f.y = P.y - 14; if (f.y < P.y - 14) f.y = P.y + 14;
     if (isInside(f.x, f.y)) continue;

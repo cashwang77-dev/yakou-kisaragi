@@ -6,7 +6,7 @@ const TW = 32, TH = 16, WALLH = 46;   // 10/23 由 34 加高（使用者：人�
 const CHAR_SC = .8;                   // 所有角色 sprite 再縮小（八尺大人一起縮，比例不變）
 let VW = 640, VH = 360;  // 手機縮小內部解析度（＝放大畫面與文字），平板直向會拉高
 const $ = s => document.querySelector(s);
-const cvs = $('#c'), ctx = cvs.getContext('2d');
+const cvs = $('#c'); let ctx = cvs.getContext('2d'); var GFX = { on: false };   // GPU 光影：gpu.js 會切換 ctx
 ctx.imageSmoothingEnabled = false;
 const Q = new URLSearchParams(location.search);
 const TEST = Q.get('test');
@@ -1343,6 +1343,7 @@ function render() {
   if (typeof ltWorld === 'function') ltWorld();   // lighting.js：霧、雨的漣漪
   // 光照（DARK＝整體暗幕濃度，太暗玩起來很累 → 2026-10-21 由 .8 調到 .6，10/22 再調到 .5）
   const fl = G.flash;
+  if (GFX.on) GFX.over(); else {
   dctx.globalCompositeOperation = 'source-over'; dctx.clearRect(0, 0, VW, VH);
   dctx.fillStyle = `rgba(3,4,10,${DARK - fl * .4})`; dctx.fillRect(0, 0, VW, VH);
   dctx.globalAlpha = 1 - fl * .7; dctx.drawImage(maskC, -Math.round(camX), -Math.round(camY)); dctx.globalAlpha = 1;
@@ -1375,6 +1376,7 @@ function render() {
   }
   ctx.globalCompositeOperation = 'source-over';
   if (typeof ltAfterDark === 'function') ltAfterDark(psx, psy);   // lighting.js：光束暖色、灰塵、濕地倒影
+  }
   // 附近可以調查、還沒看過的東西：一閃一閃的星光（畫在暗幕之上，暗處也找得到）
   const sparkle = {};   // 每一種（act）只閃最近的那一個
   for (const o of OBJ) {
@@ -1396,6 +1398,7 @@ function render() {
     const mark = GH.state === 'chase' ? '!' : (GH.sus > .25 || GH.state === 'investigate' || GH.state === 'search') ? '?' : GH.state === 'confused' ? '…' : '';
     if (mark && d < 14) { ctx.font = 'bold 14px sans-serif'; ctx.textAlign = 'center'; ctx.fillStyle = mark === '!' ? '#ff3b3b' : '#ffd35a'; ctx.fillText(mark, gx, gy - 66); }
   }
+  if (GFX.on) return;   // 雨、閃電、暗角、後製都在 gpu.js
   // 雨
   if (!isInside(P.x, P.y)) {
     ctx.strokeStyle = 'rgba(170,185,210,.22)'; ctx.lineWidth = 1; ctx.beginPath();
