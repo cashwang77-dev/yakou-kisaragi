@@ -236,13 +236,16 @@ button{touch-action:manipulation}#hwNote,#runSet,#end,#invMenu{touch-action:pan-
 </style>
 <style>html.en #title h1{letter-spacing:.04em;font-size:calc(var(--u)*30)}html.en.phone #title h1{font-size:calc(var(--u)*26)}html.en #title .btns button{letter-spacing:.05em;white-space:nowrap}html.en #title .sub,html.en .gtx{letter-spacing:.04em}
 #bLang{position:absolute;right:calc(var(--u)*10);top:calc(var(--u)*30);pointer-events:auto;background:rgba(0,0,0,.45);border:1px solid #5b554c;color:#cfc6b6;font:inherit;font-size:calc(var(--u)*9);padding:calc(var(--u)*3) calc(var(--u)*7);cursor:pointer}
-.phone #bLang{font-size:calc(var(--u)*10);top:calc(var(--u)*34)}</style>
+.phone #bLang{font-size:calc(var(--u)*10);top:calc(var(--u)*34)}
+.don{position:absolute;right:calc(var(--u)*10);top:calc(var(--u)*50);pointer-events:auto;background:rgba(0,0,0,.45);border:1px solid #8a7440;color:#e6cf96;font-size:calc(var(--u)*9);line-height:1.4;padding:calc(var(--u)*3) calc(var(--u)*6);text-decoration:none;white-space:nowrap}
+.phone .don{font-size:calc(var(--u)*10);top:calc(var(--u)*58)}
+#end .don{top:calc(var(--u)*10)}</style>
 <script>
 /* 語言：?lang=en|zh（記住）＞上次選的＞瀏覽器語言 */
 const LANG=(()=>{const q=(location.search.match(/[?&]lang=(\w+)/)||[])[1];if(q){try{if(q!=='dump')localStorage.setItem('kisaragiLang',q)}catch(e){}return q}
   try{const s=localStorage.getItem('kisaragiLang');if(s)return s}catch(e){}return /^zh/i.test(navigator.language||'zh')?'zh':'en'})();
 let I18N={};const I18N_MISS=new Set();
-if(LANG==='en'){document.documentElement.lang='en';document.documentElement.classList.add('en');document.write('<script src="i18n_en.js?v=e9d374b6"><\/script>');}
+if(LANG==='en'){document.documentElement.lang='en';document.documentElement.classList.add('en');document.write('<script src="i18n_en.js?v=a3b99df5"><\/script>');}
 function _L(s,...v){
   if(Array.isArray(s)&&s.raw){
     if(LANG==='en'){const k=s.reduce((a,x,i)=>a+'{'+(i-1)+'}'+x);const e=I18N[k];
@@ -303,6 +306,7 @@ function _Ldom(root){const CJK=/[\u3000-\u30ff\u4e00-\u9fff\uff00-\uffef]/,INL=/
     </div>
     <div class="foot" id="foot">戴上耳機遊玩效果最佳</div>
     <button id="bLang" onclick="event.stopPropagation();try{localStorage.setItem('kisaragiLang',LANG==='en'?'zh':'en')}catch(e){};location.search=location.search.replace(/([?&])lang=\w+&?/,'$1')"><script>document.write(LANG==='en'?'中文':'English')</script></button>
+    <a class="don" href="https://ko-fi.com/cash703856" target="_blank" rel="noopener">☕ 贊助作者</a>
     <button id="bTheme">⚙ 聲音</button>
     <div id="lyric" class="ui"></div>
   </div>
@@ -370,6 +374,7 @@ function _Ldom(root){const CJK=/[\u3000-\u30ff\u4e00-\u9fff\uff00-\uffef]/,INL=/
     <h2>試玩版　完</h2>
     <p>手機另一頭的瑪莉，正一步步靠近。<br>第二章「七大不思議」製作中。</p>
     <div class="btns"><button id="bEndTitle">回到標題</button></div>
+    <a class="don" href="https://ko-fi.com/cash703856" target="_blank" rel="noopener">☕ 贊助作者</a>
   </div>
   <div id="gate" class="ui full hide">
     <div class="gscene">
