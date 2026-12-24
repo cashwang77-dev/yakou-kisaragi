@@ -288,7 +288,7 @@ function finaleEnd(k) {
   e.querySelector('p').innerHTML = _L`${ENDINGS[k][1]}<br><br>已收集結局 ${got.length} / 3<br><small>${hint}</small>`;
   e.classList.remove('hide');
   try { localStorage.removeItem(SAVE_KEY); } catch (er) { }
-  stat('ending', k);
+  stat('ending', k); if (!TEST) window.GSTAT&&GSTAT('clear');
   if (TEST) document.title = 'END ' + JSON.stringify(stateSummary());
 }
 

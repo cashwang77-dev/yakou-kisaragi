@@ -1435,8 +1435,8 @@ function resetWorld() {
 }
 // 手機按開始時順便全螢幕（Android）
 const fsOnStart = () => { if (isTouch && !Q.get('embed')) goFS().catch(() => { }); };
-$('#bStart').onclick = () => { stat('start'); audioInit(); fsOnStart(); resetWorld(); $('#title').classList.add('hide'); intro(); };
-$('#bCont').onclick = () => { stat('cont'); audioInit(); fsOnStart(); let s = null; try { s = JSON.parse(localStorage.getItem(SAVE_KEY)); } catch (e) { } if (!s) return; resetWorld(); G.cp = s; loadCP(s); startPlay(); };
+$('#bStart').onclick = () => { stat('start'); window.GSTAT&&GSTAT('start'); audioInit(); fsOnStart(); resetWorld(); $('#title').classList.add('hide'); intro(); };
+$('#bCont').onclick = () => { stat('cont'); window.GSTAT&&GSTAT('start'); audioInit(); fsOnStart(); let s = null; try { s = JSON.parse(localStorage.getItem(SAVE_KEY)); } catch (e) { } if (!s) return; resetWorld(); G.cp = s; loadCP(s); startPlay(); };
 $('#bHelp').onclick = () => $('#help').classList.remove('hide');
 /* 章節選擇：玩到哪一章才解鎖（沒玩過序章的人看不到這個按鈕） */
 const REACH_KEY = 'yakou_kisaragi_reach';
@@ -1445,7 +1445,7 @@ function getReach() {
   try { r = Math.max(r, +localStorage.getItem(REACH_KEY) || 1); const sv = JSON.parse(localStorage.getItem(SAVE_KEY)); if (sv && sv.scene) r = Math.max(r, sv.scene); } catch (e) { }
   return r;
 }
-function markReach(n) { if (TEST) return; try { if (n > (+localStorage.getItem(REACH_KEY) || 1)) localStorage.setItem(REACH_KEY, String(n)); } catch (e) { } }
+function markReach(n) { if (TEST) return; window.GSTAT&&GSTAT('first'); try { if (n > (+localStorage.getItem(REACH_KEY) || 1)) localStorage.setItem(REACH_KEY, String(n)); } catch (e) { } }
 function refreshChapBtn() {
   const r = getReach(); $('#bChap').classList.toggle('hide', r < 2);
   document.querySelectorAll('#chapSel [data-ch]').forEach(b => b.classList.toggle('hide', +b.dataset.ch > r));
