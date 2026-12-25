@@ -482,6 +482,11 @@ function goFS() {
   const r = req.call(de);
   return (r && r.then ? r : Promise.resolve()).then(() => { try { screen.orientation.lock('landscape').catch(() => { }); } catch (e) { } });
 }
+/* 手機直向：能全螢幕的手機（Android）按一下就轉橫向，鎖了直向也進得去；iPhone 沒有這個功能，只顯示提示 */
+if (canFS && screen.orientation && screen.orientation.lock && !Q.get('embed')) {
+  $('#bRot').classList.remove('hide');
+  $('#bRot').onclick = () => { gateOpen(); goFS().catch(() => { }); };
+}
 const showA2hs = () => $('#a2hs').classList.remove('hide');
 (function setupFS() {
   const b = $('#fs');

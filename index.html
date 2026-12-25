@@ -232,7 +232,15 @@ button{touch-action:manipulation}#hwNote,#runSet,#end,#invMenu{touch-action:pan-
 @keyframes gateZoom{from{transform:translate(-50%,-50%) scale(1)}to{transform:translate(-50%,-51%) scale(1.07)}}
 @keyframes gateFlicker{0%,100%{filter:brightness(.82)}41%{filter:brightness(.55)}42%{filter:brightness(.85)}43.5%{filter:brightness(.6)}44%{filter:brightness(.82)}77%{filter:brightness(.7)}78%{filter:brightness(.82)}}
 @keyframes gatePulse{0%,100%{opacity:.35}50%{opacity:1}}
-#rot{inset:0;background:#000;display:flex;align-items:center;justify-content:center;font-size:16px;z-index:9;pointer-events:auto;text-align:center;line-height:2}
+/* 手機直向：放在 #wrap 外面才能用滿整個螢幕，並蓋在入口畫面上 */
+#rot{position:fixed;inset:0;z-index:50;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;padding:70px 24px 24px;box-sizing:border-box;text-align:center;color:#e9e2d4;font-size:17px;line-height:1.7;pointer-events:auto;background:linear-gradient(rgba(0,0,0,.45),rgba(0,0,0,.8)),#000 url(assets/gate_bg.jpg) 50% 50%/cover no-repeat}
+#rot.hide{display:none}
+#rot h2{margin:0;font-family:"Noto Serif TC",serif;font-size:38px;letter-spacing:.12em;text-shadow:0 0 10px #000}#rot h2 b{color:#c8323c}
+#rot p{margin:0;text-shadow:0 0 6px #000}#rot small{font-size:14px;color:#c9c2b5}
+#rot .rp{width:46px;height:82px;border:3px solid #e9e2d4;border-radius:9px;margin:14px 0;box-shadow:0 0 18px rgba(200,220,255,.35);animation:rotPh 2.8s ease-in-out infinite}
+@keyframes rotPh{0%,25%{transform:rotate(0)}60%,90%{transform:rotate(-90deg)}100%{transform:rotate(0)}}
+@media(prefers-reduced-motion:reduce){#rot .rp{animation:none;transform:rotate(-90deg)}}
+#rot button{min-height:52px;padding:10px 28px;font:600 19px "Noto Serif TC",serif;letter-spacing:.1em;color:#fff;background:rgba(120,16,24,.85);border:1px solid #c8323c;cursor:pointer}
 </style>
 <style>html.en #title h1{letter-spacing:.04em;font-size:calc(var(--u)*30)}html.en.phone #title h1{font-size:calc(var(--u)*26)}html.en #title .btns button{letter-spacing:.05em;white-space:nowrap}html.en #title .sub,html.en .gtx{letter-spacing:.04em}
 #bLang{position:absolute;right:calc(var(--u)*10);top:calc(var(--u)*30);pointer-events:auto;background:rgba(0,0,0,.45);border:1px solid #5b554c;color:#cfc6b6;font:inherit;font-size:calc(var(--u)*9);padding:calc(var(--u)*3) calc(var(--u)*7);cursor:pointer}
@@ -245,7 +253,7 @@ button{touch-action:manipulation}#hwNote,#runSet,#end,#invMenu{touch-action:pan-
 const LANG=(()=>{const q=(location.search.match(/[?&]lang=(\w+)/)||[])[1];if(q){try{if(q!=='dump')localStorage.setItem('kisaragiLang',q)}catch(e){}return q}
   try{const s=localStorage.getItem('kisaragiLang');if(s)return s}catch(e){}return /^zh/i.test(navigator.language||'zh')?'zh':'en'})();
 let I18N={};const I18N_MISS=new Set();
-if(LANG==='en'){document.documentElement.lang='en';document.documentElement.classList.add('en');document.write('<script src="i18n_en.js?v=9ff87c6b"><\/script>');}
+if(LANG==='en'){document.documentElement.lang='en';document.documentElement.classList.add('en');document.write('<script src="i18n_en.js?v=b8575b63"><\/script>');}
 function _L(s,...v){
   if(Array.isArray(s)&&s.raw){
     if(LANG==='en'){const k=s.reduce((a,x,i)=>a+'{'+(i-1)+'}'+x);const e=I18N[k];
@@ -390,13 +398,19 @@ function _Ldom(root){const CJK=/[\u3000-\u30ff\u4e00-\u9fff\uff00-\uffef]/,INL=/
       <i>― 帰れない放課後 ―</i>
     </div>
   </div>
-  <div id="rot" class="ui hide">請將手機轉為橫向遊玩<br>↻</div>
+</div>
+<div id="rot" class="hide">
+  <h2>夜校・<b>如月</b></h2>
+  <div class="rp"></div>
+  <p>把手機轉成橫的，就能開始</p>
+  <button id="bRot" class="hide">直接用橫向開啟</button>
+  <p><small id="rotTip">畫面沒有跟著轉？請關掉手機的「直向鎖定」</small></p>
 </div>
 <script>_Ldom(document.body)</script>
 <script src="stats.js?v=2" data-game="yoruko"></script>
 <script src="plaza.js?v=204ee530"></script>
 <script src="plaza-game.js?v=b7693e16"></script>
-<script src="game.js?v=a4476bc0"></script>
+<script src="game.js?v=bafd96a7"></script>
 <script src="ch2.js?v=bcca7c8d"></script>
 <script src="ch2b.js?v=a7ca03e5"></script>
 <script src="ch3.js?v=2e987a68"></script>
