@@ -245,7 +245,7 @@ button{touch-action:manipulation}#hwNote,#runSet,#end,#invMenu{touch-action:pan-
 const LANG=(()=>{const q=(location.search.match(/[?&]lang=(\w+)/)||[])[1];if(q){try{if(q!=='dump')localStorage.setItem('kisaragiLang',q)}catch(e){}return q}
   try{const s=localStorage.getItem('kisaragiLang');if(s)return s}catch(e){}return /^zh/i.test(navigator.language||'zh')?'zh':'en'})();
 let I18N={};const I18N_MISS=new Set();
-if(LANG==='en'){document.documentElement.lang='en';document.documentElement.classList.add('en');document.write('<script src="i18n_en.js?v=a3b99df5"><\/script>');}
+if(LANG==='en'){document.documentElement.lang='en';document.documentElement.classList.add('en');document.write('<script src="i18n_en.js?v=9ff87c6b"><\/script>');}
 function _L(s,...v){
   if(Array.isArray(s)&&s.raw){
     if(LANG==='en'){const k=s.reduce((a,x,i)=>a+'{'+(i-1)+'}'+x);const e=I18N[k];
@@ -394,7 +394,7 @@ function _Ldom(root){const CJK=/[\u3000-\u30ff\u4e00-\u9fff\uff00-\uffef]/,INL=/
 </div>
 <script>_Ldom(document.body)</script>
 <script src="stats.js?v=1" data-game="yoruko"></script>
-<script src="game.js?v=05e765f5"></script>
+<script src="game.js?v=8b77431d"></script>
 <script src="ch2.js?v=bcca7c8d"></script>
 <script src="ch2b.js?v=a7ca03e5"></script>
 <script src="ch3.js?v=2e987a68"></script>
@@ -418,14 +418,16 @@ function _Ldom(root){const CJK=/[\u3000-\u30ff\u4e00-\u9fff\uff00-\uffef]/,INL=/
 <script src="halloween.js?v=ef3c51b0"></script>
 <script src="depth.js?v=84234a82"></script>
 <script src="xmas.js?v=dae1cf09"></script>
-<script src="coop.js?v=095dbc92"></script>
+<script src="coop.js?v=c8a8b414"></script>
 <script src="lighting.js?v=074c46c2"></script>
 <script src="stealth.js?v=04e6f065"></script>
 <script src="bigprops.js?v=78065c09"></script>
-<script src="chase.js?v=f3881c2a"></script>
+<script src="chase.js?v=7e6bfb27"></script>
 <script src="cinema.js?v=01ee7972"></script>
 <script src="sidestory.js?v=40508bdf"></script>
 <script src="nights.js?v=b3115491"></script>
+<script src="opening.js?v=50640f0e"></script>
+<script src="duo.js?v=9fe4c7bc"></script>
 <script src="lib/pixi.min.js?v=d2fe45ae"></script>
 <script src="gpu.js?v=b4e8bfb4"></script>
 </body>

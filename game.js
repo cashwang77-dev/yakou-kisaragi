@@ -751,14 +751,11 @@ async function readLog() {
   if (G.flags.log) { await says([_L('值班日誌。最後一行的墨水……還是濕的。')]); return; }
   G.flags.log = true;
   await says([[_L('值班日誌'), _L('二月×日　18:30　巡邏完畢。玄關鐵鍊已上鎖。側門鑰匙放回操場器材小屋。')],
-  [_L('值班日誌'), _L('19:10　操場傳來剪刀的聲音。去看了，沒有人。')],
   [_L('值班日誌'), _L('19:40　又是剪刀聲。路燈下有個戴口罩的女人。她問我「我美嗎」。我說了「普普通通」，她就愣住了。趁那時候跑回來。')],
   [_L('值班日誌'), _L('——如果有人看到這本日誌：遇到她，就回答「普普通通」。她喜歡甜的東西。')],
-  [_L('值班日誌'), _L('4:44　時鐘停了。')],
   [_L('值班日誌'), _L('4:44　一個綁雙馬尾的女生從校門走進來，拿著——')],
-  _L('……咦？'),
   [_L('值班日誌'), _L('4:44　她正在讀這本日誌。')],
-  '…………', _L('這、這是誰寫的？警衛先生呢？')]);
+  _L('這、這是誰寫的？警衛先生呢？')]);
   sfx.sting(); shake = 6;
   setObj(_L('到操場的器材小屋拿側門鑰匙'));
   chapter(_L('第一章'), _L('操場的口罩女'));
@@ -1377,6 +1374,7 @@ function render() {
   ctx.globalCompositeOperation = 'source-over';
   if (typeof ltAfterDark === 'function') ltAfterDark(psx, psy);   // lighting.js：光束暖色、灰塵、濕地倒影
   }
+  if (typeof overDark === 'function') overDark();   // 暗幕之上的指引（目標箭頭）：GPU 與原畫法都會走到這裡
   // 附近可以調查、還沒看過的東西：一閃一閃的星光（畫在暗幕之上，暗處也找得到）
   const sparkle = {};   // 每一種（act）只閃最近的那一個
   for (const o of OBJ) {

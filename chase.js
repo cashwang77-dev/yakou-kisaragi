@@ -131,9 +131,10 @@ if (typeof threats === 'function') { const _th = threats; threats = function () 
     const img = IMG[CHS_SPR[G.scene]]; if (!img) return;
     list.push({ d: CHS.x + CHS.y, f: () => drawSprite(img, CHS.x, CHS.y, CHS.dir, CHS.moving ? CHS.frame : 0, { alpha: CHS.a * ((CHS.stunT || 0) > G.t ? .6 : 1), lean: CHS.phase === 'run' ? .15 : 0, jit: (Math.random() - .5) * 1.5 }) });
   }; }
+const goalFar = (x, y) => Math.abs(x - VW / 2) > VW * .28 || Math.abs(y - VH / 2) > VH * .36;
 function chsGoalFx() {
   if (!CHS.on || !CHS.goal) return;
-  ctx.save(); ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.globalAlpha = 1;
+  ctx.save(); ctx.globalAlpha = 1;
   const [gx, gy] = iso(CHS.goal[0], CHS.goal[1]), pul = .6 + .4 * Math.sin(G.t * 5);
   ctx.globalCompositeOperation = 'lighter';
   const g = ctx.createRadialGradient(gx, gy - 6, 2, gx, gy - 6, 40);
@@ -142,19 +143,16 @@ function chsGoalFx() {
   const b = ctx.createLinearGradient(0, gy - 70, 0, gy); b.addColorStop(0, 'rgba(255,240,190,0)'); b.addColorStop(1, `rgba(255,240,190,${.7 * pul})`);
   ctx.fillStyle = b; ctx.fillRect(gx - 6, gy - 90, 12, 90); ctx.fillRect(gx - 2, gy - 90, 4, 90);
   ctx.globalCompositeOperation = 'source-over';
-  // 畫面外：邊緣箭頭
-  const m = 26;
-  if (gx < m || gx > VW - m || gy < m || gy > VH - m) {
+  // 太遠：畫面中央外圍的箭頭（不放邊緣，會被血條和手機按鈕蓋住）
+  if (goalFar(gx, gy)) {
     const cx = VW / 2, cy = VH / 2, a = Math.atan2(gy - cy, gx - cx);
-    const k = Math.min((VW / 2 - m) / Math.abs(Math.cos(a) || 1e-6), (VH / 2 - m) / Math.abs(Math.sin(a) || 1e-6));
-    const ax = cx + Math.cos(a) * k, ay = cy + Math.sin(a) * k;
+    const ax = cx + Math.cos(a) * VW * .2, ay = cy + Math.sin(a) * VH * .3;
     ctx.save(); ctx.translate(ax, ay); ctx.rotate(a); ctx.globalAlpha = .55 + .45 * pul; ctx.fillStyle = '#ffe9a8';
     ctx.beginPath(); ctx.moveTo(12, 0); ctx.lineTo(-6, -8); ctx.lineTo(-2, 0); ctx.lineTo(-6, 8); ctx.closePath(); ctx.fill(); ctx.restore();
   }
   ctx.restore();
 }
-{ const _a = typeof ltAfterDark === 'function' ? ltAfterDark : null;
-  if (_a) ltAfterDark = function (psx, psy) { _a(psx, psy); chsGoalFx(); }; }
+var overDark = chsGoalFx;   // game.js render() 在暗幕之後呼叫；GPU 光影不會執行 ltAfterDark，所以不能掛在那裡
 
 /* 讀檔、換場景：清掉進行中的追逐（旗標在存檔裡，已觸發過的不會再來） */
 { const _l = loadCP; loadCP = function (cp) { CHS.on = false; CHS.phase = ''; CHS.sceneT = 0; return _l(cp); }; }

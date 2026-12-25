@@ -25,7 +25,7 @@ function coopWear(on) {   // 開局：把自己的 sprite 換成選的外觀；�
   if (on) { if (COOP.imgBak) return; COOP.imgBak = {}; for (const k in LOOK_ROWS) { COOP.imgBak[k] = IMG[k]; const im = coopLookImg(COOP.look, k); if (im !== IMG[k]) IMG[k] = im; } }
   else if (COOP.imgBak) { Object.assign(IMG, COOP.imgBak); COOP.imgBak = null; }
 }
-const coopSend = o => { const s = JSON.stringify(o); if (COOP.host) COOP.conns.forEach(c => c.open && c.send(s)); else if (COOP.hc && COOP.hc.open) COOP.hc.send(s); };
+let coopSend = o => { const s = JSON.stringify(o); if (COOP.host) COOP.conns.forEach(c => c.open && c.send(s)); else if (COOP.hc && COOP.hc.open) COOP.hc.send(s); };
 const coopMe = () => ({ x: +P.x.toFixed(2), y: +P.y.toFixed(2), d: P.dir, m: P.moving ? 1 : 0, r: P.run ? 1 : 0, f: P.frame || 0, cr: P.crouch ? 1 : 0, li: P.light ? 1 : 0, hd: P.hidden ? P.hidden.x + ',' + P.hidden.y : null });
 
 /* ---------- 大廳介面 ---------- */
@@ -208,7 +208,7 @@ function coopBegin(cfg) {
   coopObj();
   coopLog(_L`這次的地點：${['', _L('操場'), _L('二年B班的樓層'), _L('特別教室棟'), _L('舊校舍')][cfg.scene]}。出沒的是——${cfg.mons.map(m => COOP_NAME[m]).join(_L('、'))}。`);
 }
-const coopObj = () => { const n = COOP.keys.filter(k => k.t).length, c = COOP.cfg || {}, st = c.total ? _L`第 ${c.stage + 1}/${c.total} 關　` : ''; setObj(st + (n < COOP.keys.length ? _L`找鑰匙 ${n} / ${COOP.keys.length}` : _L('全員回到出發點（地上發光的圈）！'))); };
+let coopObj = () => { const n = COOP.keys.filter(k => k.t).length, c = COOP.cfg || {}, st = c.total ? _L`第 ${c.stage + 1}/${c.total} 關　` : ''; setObj(st + (n < COOP.keys.length ? _L`找鑰匙 ${n} / ${COOP.keys.length}` : _L('全員回到出發點（地上發光的圈）！'))); };
 
 /* ---------- 主機：怪物鎖定最近的玩家、倒地救援、勝負 ---------- */
 function coopFocus(e) {   // 這隻怪物最近、還站著的玩家；有人大喊「這邊！」的 4 秒內，14 格內的怪物改追她
