@@ -970,6 +970,7 @@ async function intro() {
   setTimeout(() => $('#hint').innerHTML = '', 16000);
 }
 function startPlay(keepTheme) {
+  if (!TEST) window.GSTAT&&GSTAT('start');   // 選章、外傳、怪談夜、合作都從這裡進遊戲；同一次開啟只會記一次
   if (!keepTheme) themeStop(8); else THEME.keepUntil = performance.now() + 25000;   // 新遊戲：主題曲最多再放 25 秒（或走進校舍）
   G.mode = 'play'; $('#hud').classList.remove('hide'); $('#touch').classList.toggle('hide', !isTouch); $('#title').classList.add('hide'); updateHUD();
 }
