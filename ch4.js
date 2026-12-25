@@ -286,7 +286,7 @@ function finaleEnd(k) {
   e.querySelector('h2').textContent = ENDINGS[k][0];
   const hint = k === 'true' ? _L('感謝遊玩《夜校・如月》。') : G.flags.trueEnd ? _L('（澄香在等的那個人……把日記交給她試試看。）') : _L('（第三章，妃姬子問妳的那個問題……換一個回答，也許會不一樣。）');
   e.querySelector('p').innerHTML = _L`${ENDINGS[k][1]}<br><br>已收集結局 ${got.length} / 3<br><small>${hint}</small>`;
-  e.classList.remove('hide');
+  e.classList.remove('hide'); if (!TEST && window.PZ_END) PZ_END(k, ENDINGS, got);
   try { localStorage.removeItem(SAVE_KEY); } catch (er) { }
   stat('ending', k); if (!TEST) window.GSTAT&&GSTAT('clear');
   if (TEST) document.title = 'END ' + JSON.stringify(stateSummary());
