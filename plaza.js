@@ -7,8 +7,8 @@
   var live = /^cashwang77-dev\.github\.io$/.test(location.hostname) && !navigator.webdriver;
   var D = null, P = window.PLAZA = { on: !!(mock || live) };
   var TX = {
-    zh: { see: '看看其他玩家怎麼選', you: '你', sum: '共 {n} 次選擇', only: '目前只有你這一票。下一個人會看到。', none: '還沒有人留話。你可以當第一個。', leave: '留一句話', send: '留在這裡', sent: '留下了。後來的人會看到。', same: '我也是', done: '已附和', n: '{n} 人', close: '關上', fail: '現在連不上，等一下再試。', busy: '留太多了，晚點再來。', note: '只能用現成的詞句，不會記下你是誰。', roll: '換一句' },
-    en: { see: 'See what other players chose', you: 'You', sum: '{n} choices so far', only: 'Only yours so far. The next player will see it.', none: 'No messages yet. Yours can be the first.', leave: 'Leave a line', send: 'Leave it here', sent: 'Left here for whoever comes next.', same: 'Me too', done: 'Added', n: '{n}', close: 'Close', fail: 'Could not connect. Try again later.', busy: 'That is a lot of messages. Come back later.', note: 'Preset words only. Nothing about you is recorded.', roll: 'Shuffle' }
+    zh: { see: '看看其他玩家怎麼選', you: '你', sum: '共 {n} 次選擇', only: '目前只有你這一票。下一個人會看到。', none: '還沒有人留話。你可以當第一個。', leave: '留一句話', send: '留在這裡', sent: '留下了。後來的人會看到。', same: '我也是', done: '已附和', last: '最近 {n}', n: '{n} 人', close: '關上', fail: '現在連不上，等一下再試。', busy: '留太多了，晚點再來。', note: '只能用現成的詞句，不會記下你是誰。', roll: '換一句' },
+    en: { see: 'See what other players chose', you: 'You', sum: '{n} choices so far', only: 'Only yours so far. The next player will see it.', none: 'No messages yet. Yours can be the first.', leave: 'Leave a line', send: 'Leave it here', sent: 'Left here for whoever comes next.', same: 'Me too', done: 'Added', last: 'Latest {n} (UTC+8)', n: '{n}', close: 'Close', fail: 'Could not connect. Try again later.', busy: 'That is a lot of messages. Come back later.', note: 'Preset words only. Nothing about you is recorded.', roll: 'Shuffle' }
   };
   function en() { var e = D && D.en; return typeof e === 'function' ? !!e() : !!e; }
   function L(v) { return Array.isArray(v) ? v[en() ? 1 : 0] || v[0] : v; } // 詞句可寫成 [中文, 英文]
@@ -31,7 +31,7 @@
     '.row{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}.o{position:relative;padding:5px 10px;margin:5px 0;border:1px solid var(--ln);border-radius:calc(var(--r) * .5);overflow:hidden;display:flex;justify-content:space-between;gap:12px}' +
     '.o i{position:absolute;inset:0 auto 0 0;background:var(--ac);opacity:.26}.o span{position:relative}.o.me{border-color:var(--ac)}' +
     '.l{max-height:var(--h,260px);overflow:auto;margin:8px 0;overscroll-behavior:contain}.m{display:flex;align-items:center;gap:10px;justify-content:space-between;padding:6px 0;border-bottom:1px solid var(--ln)}.m button{flex:none;font-size:13px;padding:4px 10px}' +
-    '.m b{font-weight:400;overflow-wrap:anywhere}.say{font-size:17px;margin:10px 0 2px;color:var(--ac);overflow-wrap:anywhere}.pk{display:grid;gap:8px;margin-top:8px}select{width:100%}' +
+    '.m b{font-weight:400;overflow-wrap:anywhere}.m small{display:block;font-size:12px;opacity:.72;margin-top:2px}.say{font-size:17px;margin:10px 0 2px;color:var(--ac);overflow-wrap:anywhere}.pk{display:grid;gap:8px;margin-top:8px}select{width:100%}' +
     '.ov{position:fixed;inset:0;z-index:2147482000;background:rgba(0,0,0,.6);display:flex;align-items:center;justify-content:center;padding:14px}.ov .b{width:100%;max-height:calc(100dvh - 28px);overflow:auto;margin:0}.b.n{border:0;padding:0;margin:0 0 14px;max-width:none}';
   function box(host, over) {
     var h = el('div', 'plaza'), t = D.theme || {}, r = h.attachShadow({ mode: 'open' }), st = el('style'), b = el('div', host.host ? 'b n' : 'b'); // 放在蓋板裡時不再加一層外框
@@ -86,6 +86,8 @@
     return ok ? s : null;
   }
   P.line = line;
+  /* 台灣時間 YYYY-MM-DD HH:MM */
+  function when(t) { return new Date(t + 288e5).toISOString().slice(0, 16).replace('T', ' '); }
   /* 留言處。o={id,title,sub,only:[可用句型編號]} */
   function wall(b, o) {
     b.appendChild(el('h3', '', L(o.title))); if (o.sub) b.appendChild(el('p', 's', L(o.sub)));
@@ -98,7 +100,7 @@
       (ms || []).forEach(function (m) {
         var s = line(m); if (!s || use.indexOf(m[0]) < 0) return; n++;
         var id = m.slice(0, 3).join(','), r = el('div', 'm'), q = el('button', '', get('m-' + o.id + id) ? tx('done') + ' ' + m[3] : tx('same') + ' ' + m[3]); q.type = 'button';
-        r.appendChild(el('b', '', s)); r.appendChild(q); list.appendChild(r);
+        var w = el('b', '', s); if (m[4]) w.appendChild(el('small', '', tx('last', when(m[4])))); r.appendChild(w); r.appendChild(q); list.appendChild(r);
         if (get('m-' + o.id + id)) q.disabled = true;
         q.setAttribute('aria-label', s + ' ' + tx('same')); q.onclick = function () { q.disabled = true; post(m, function () { q.disabled = false; }); };
       });
